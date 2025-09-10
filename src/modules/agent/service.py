@@ -40,3 +40,26 @@ async def conversationAsync(user_input: str, agent: Agent) -> str:
     except Exception as e:
         logger.error(f"Error calling LLM for agent: {str(e)}")
         return f"Error: {str(e)}"
+
+
+async def process_with_agent_graph(user_input: str, agent: Agent) -> Dict[str, Any]:
+    """
+    Process user input through the agent graph workflow
+    """
+    try:
+        logger.info(f"Processing user input through agent graph: {user_input}")
+        
+        # Use the agent graph to process the input
+        result = await agent.agent_graph.process(user_input)
+        
+        logger.info("Agent graph processing completed")
+        return result
+        
+    except Exception as e:
+        logger.error(f"Error processing with agent graph: {str(e)}")
+        return {
+            "final_response": f"Error: {str(e)}",
+            "orchestrator_output": "",
+            "current_step": "error",
+            "messages": []
+        }
