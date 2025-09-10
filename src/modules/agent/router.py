@@ -23,7 +23,7 @@ async def conversation(agent_id:str, agent_service: AgentService = Depends(get_a
 
         logger.info(f"conversation action for agent")
 
-        return agent_service.conversation(agent_id)
+        return agent_service.conversation()
     except Exception as e:
         logger.error(f"Error performing action for agent: {str(e)}")
         raise HTTPException(status_code=500, detail="Internal server error")

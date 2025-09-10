@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from modules.agent import router as agent_router
+from .modules.agent import router as agent_router
 import logging
 from typing import Dict
 
