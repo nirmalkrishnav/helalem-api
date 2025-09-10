@@ -1,7 +1,9 @@
+from typing_extensions import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from typing import Dict, Any
 import logging
-from .service import AgentService, get_agent_service
+from src.modules.agent.agent import Agent, get_agent
+from src.modules.agent.service import conversationAsync
 
 # Configure logging
 logger = logging.getLogger(__name__)
@@ -15,15 +17,12 @@ router = APIRouter(
 
 
 @router.post("/conversation")
-async def conversation(agent_id:str, agent_service: AgentService = Depends(get_agent_service)):
+async def conversation(user_input: str, agent: Annotated[Agent, Depends(get_agent)]):
     """
     Perform an action with the specified agent
     """
     try:
-
-        logger.info(f"conversation action for agent")
-
-        return agent_service.conversation()
+        return await conversationAsync(user_input, agent)
     except Exception as e:
         logger.error(f"Error performing action for agent: {str(e)}")
         raise HTTPException(status_code=500, detail="Internal server error")
