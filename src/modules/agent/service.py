@@ -63,3 +63,28 @@ async def process_with_agent_graph(user_input: str, agent: Agent) -> Dict[str, A
             "current_step": "error",
             "messages": []
         }
+
+
+async def process_role_playing_with_agent_graph(user_input: str, role: str, language: str, agent: Agent) -> Dict[str, Any]:
+    """
+    Process role-playing input through the agent graph workflow
+    """
+    try:
+        logger.info(f"Processing role-playing input - Role: {role}, Language: {language}, Input: {user_input}")
+        
+        # Use the agent graph to process the role-playing input
+        result = await agent.agent_graph.process_role_playing(user_input, role, language)
+        
+        logger.info("Role-playing agent graph processing completed")
+        return result
+        
+    except Exception as e:
+        logger.error(f"Error processing role-playing with agent graph: {str(e)}")
+        return {
+            "final_response": f"Error: {str(e)}",
+            "orchestrator_output": "",
+            "current_step": "error",
+            "messages": [],
+            "role": role,
+            "language": language
+        }
